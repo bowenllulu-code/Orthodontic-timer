@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0f766e">
+    <title>隐形牙套换新日程</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/aligner-icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/aligner-icon.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="overview" aria-labelledby="app-title">
+        <div class="brand-row">
+          <img src="assets/aligner-icon.svg" alt="" class="brand-mark" width="64" height="64">
+          <div>
+            <p class="eyebrow">Orthodontic timer</p>
+            <h1 id="app-title">隐形牙套换新日程</h1>
+          </div>
+        </div>
+
+        <div class="status-grid" aria-live="polite">
+          <article class="stat">
+            <span class="stat-label">当前牙套</span>
+            <strong id="currentTray">第 1 副</strong>
+            <span id="currentRange">计算中</span>
+          </article>
+          <article class="stat accent">
+            <span class="stat-label">下次换新</span>
+            <strong id="nextChange">计算中</strong>
+            <span id="daysLeft">请稍候</span>
+          </article>
+          <article class="stat">
+            <span class="stat-label">总周期</span>
+            <strong id="totalSpan">55 副</strong>
+            <span id="finishDate">计算中</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="日程设置">
+        <label>
+          <span>开始佩戴日期</span>
+          <input id="startDate" type="date" value="2026-05-25">
+        </label>
+        <label>
+          <span>每副佩戴天数</span>
+          <input id="intervalDays" type="number" min="1" max="60" value="14">
+        </label>
+        <label>
+          <span>牙套总数</span>
+          <input id="trayCount" type="number" min="1" max="120" value="55">
+        </label>
+        <label>
+          <span>提前提醒天数</span>
+          <input id="reminderDays" type="number" min="0" max="14" value="2">
+        </label>
+        <button id="downloadCalendar" class="primary-action" type="button">同步到系统日历</button>
+      </section>
+
+      <section class="timeline-section" aria-labelledby="timeline-title">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Schedule</p>
+            <h2 id="timeline-title">55 次佩戴计划</h2>
+          </div>
+          <button id="jumpNext" class="ghost-action" type="button">定位下一次</button>
+        </div>
+        <ol id="timeline" class="timeline"></ol>
+      </section>
+    </main>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
